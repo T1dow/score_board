@@ -1,19 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
-    <h1>People entered</h1>
-    <p class="number">0</p>
-    <button onclick="increment()">INCREMENT</button>
+    <link
+      href="https://fonts.cdnfonts.com/css/seven-segment"
+      rel="stylesheet"
+    />
+    <style>
+      @import url(https://fonts.cdnfonts.com/css/seven-segment);
 
-    <button onclick="save()">Save</button>
+     body{
+        
+     }
+      .score__container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        background-color: blue;
+        margin: 0;
+      }
+      .score__container p {
+        text-align: center;
+        font-family: sans-serif;
+        font-weight: 600;
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        margin: 10px;
+      }
+
+      .score__increment__container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .increment__values {
+        padding: 5px;
+        font-family: "Seven Segment", sans-serif;
+        border: 1px solid white;
+        margin: 3px;
+        color: white;
+        font-weight: 500;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      .home__score__value,
+      .guest__score__value {
+        padding: 20px;
+        margin: 10px;
+        font-size: 30px;
+        font-size: bold;
+        font-family: "Seven Segment", sans-serif;
+        font-weight: 900;
+        color: red;
+
+        background: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="score__container">
+      <div class="home__container">
+        <p>Home</p>
+        <div class="home__score__value">0</div>
+        <div class="score__increment__container">
+          <div class="increment__values" onclick="homeIncrement(1)">+1</div>
+          <div class="increment__values" onclick="homeIncrement(2)">+2</div>
+          <div class="increment__values" onclick="homeIncrement(3)">+3</div>
+        </div>
+      </div>
+      <div class="guest__container">
+        <p>Guest</p>
+        <div class="guest__score__value">0</div>
+        <div class="score__increment__container">
+          <div class="increment__values" onclick="guestIncrement(1)">+1</div>
+          <div class="increment__values" onclick="guestIncrement(2)">+2</div>
+          <div class="increment__values" onclick="guestIncrement(3)">+3</div>
+        </div>
+      </div>
+    </div>
     <button onclick="reset()">Reset</button>
-
-    <p class="save"></p>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
